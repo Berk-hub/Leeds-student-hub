@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Room finder | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+    <script src="/js/rooms.js" defer></script>
 </head>
 <body>
+
     <a class="skip" href="#main">Skip to content</a>
+
     <header class="top">
         <a class="brand" href="/">
             <span class="mark" aria-hidden="true">L</span>
@@ -22,23 +26,64 @@
             <a href="/events.html">Societies</a>
             <a href="/support.html">Support</a>
         </nav>
+
         <span class="identity">Student view</span>
     </header>
 
-    <main class="wrap" id="main">
-        <div class="intro">
-            <h1>Room finder</h1>
+    <main class="wrap room-page" id="main">
+
+        <div class="room-intro">
+            <p class="eyebrow">Campus / Room finder</p>
+            <h1>Find a room.</h1>
+            <p>Search by room number or building.</p>
         </div>
 
-        <section class="panel">
-            <h2>In development</h2>
-            <p>This feature is currently under development.</p>
-            <a href="/">Back to overview</a>
+        <form id="room-form" class="room-form"
+              action="/rooms.html" method="get">
+
+            <label for="room-query">Room or building</label>
+
+            <div class="room-search-row">
+                <input id="room-query"
+                       name="q"
+                       type="search"
+                       placeholder="e.g. B101"
+                       required
+                       maxlength="80"
+                       autocomplete="off"
+                       aria-describedby="search-hint">
+
+                <button id="search-button" type="submit">
+                    Search
+                </button>
+            </div>
+
+            <p id="search-hint" class="room-hint">
+                Try B101, C205 or Building B.
+            </p>
+
+        </form>
+
+        <noscript>
+            <p>Please enable JavaScript to search for rooms.</p>
+        </noscript>
+
+        <p id="search-status" role="status"
+           class="search-status">
+            Enter a room number or building to begin.
+        </p>
+
+        <section id="room-results"
+                 aria-label="Search results"
+                 aria-busy="false">
         </section>
 
         <footer class="foot">
-            Leeds Student Hub / Student project
+            Leeds Student Hub / Student project.
+            Room information is illustrative.
         </footer>
+
     </main>
+
 </body>
 </html>
