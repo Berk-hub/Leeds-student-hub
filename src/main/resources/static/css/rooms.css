@@ -1,0 +1,149 @@
+.room-page {
+    max-width: 1000px;
+}
+
+.room-intro {
+    margin-bottom: 30px;
+}
+
+.room-intro > p:last-child {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.room-form {
+    max-width: 750px;
+}
+
+.room-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.room-search-row {
+    display: flex;
+    gap: 10px;
+}
+
+.room-search-row input {
+    flex: 1;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 16px;
+}
+
+.room-search-row button {
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: white;
+    padding: 12px 25px;
+    min-height: 48px;
+    font-weight: 600;
+}
+
+.room-search-row button:hover {
+    filter: brightness(0.92);
+}
+
+.room-search-row button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.room-hint,
+.search-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.search-status {
+    margin-top: 30px;
+}
+
+#room-results {
+    display: grid;
+    gap: 16px;
+}
+
+.room-result {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.room-result h2 {
+    font-size: 27px;
+    letter-spacing: -0.7px;
+}
+
+.room-result p {
+    color: var(--muted);
+    margin: 6px 0;
+}
+
+.room-result details {
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.room-result summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.floor-plan {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: var(--input);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.plan-room {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 25px 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.plan-room.selected {
+    background: var(--accent);
+    color: white;
+}
+
+.plan-corridor {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 14px;
+    font-size: 12px;
+}
+
+.room-result .plan-note {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 500px) {
+    .room-search-row {
+        flex-direction: column;
+    }
+
+    .room-result {
+        padding: 18px;
+    }
+}
