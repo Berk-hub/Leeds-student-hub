@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | Leeds Student Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/overview.js" defer></script>
+</head>
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+        <a class="brand" href="/">
+            <span class="mark" aria-hidden="true">L</span>
+            Leeds <span>Student Hub</span>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+            <a href="/" aria-current="page">Overview</a>
+            <a href="/timetable.html">Timetable</a>
+            <a href="/rooms.html">Room finder</a>
+            <a href="/map.html">Campus map</a>
+            <a href="/events.html">Societies</a>
+            <a href="/support.html">Support</a>
+        </nav>
+
+        <span class="identity">Student view</span>
+    </header>
+
+    <main class="wrap" id="main">
+
+        <div class="intro">
+            <div>
+                <p class="eyebrow">Monday, 30 November</p>
+                <h1>Your day at Leeds.</h1>
+            </div>
+
+            <span class="sample">
+                Sample timetable · not live data
+            </span>
+        </div>
+
+        <div class="content">
+
+            <section class="panel schedule"
+                     aria-labelledby="schedule-title">
+
+                <div class="heading">
+                    <h2 id="schedule-title">Today's timetable</h2>
+                    <a class="link" href="/timetable.html">
+                        Full timetable ↗
+                    </a>
+                </div>
+
+                <div class="week" role="group" aria-label="Sample week">
+                    <button type="button" data-day="0" aria-pressed="true" aria-label="Mon, 30 November">Mon<b>30</b></button>
+                    <button type="button" data-day="1" aria-pressed="false" aria-label="Tue, 1 December">Tue<b>1</b></button>
+                    <button type="button" data-day="2" aria-pressed="false" aria-label="Wed, 2 December">Wed<b>2</b></button>
+                    <button type="button" data-day="3" aria-pressed="false" aria-label="Thu, 3 December">Thu<b>3</b></button>
+                    <button type="button" data-day="4" aria-pressed="false" aria-label="Fri, 4 December">Fri<b>4</b></button>
+                </div>
+
+                <div id="lessons">
+
+                    <article class="lesson">
+                        <div class="time"><b>09:00</b>10:00</div>
+                        <div>
+                            <h3>Software Engineering</h3>
+                            <p>COMP2850 · B101</p>
+                        </div>
+                        <a class="roomlink" href="/rooms.html?q=B101" aria-label="Find room B101">
+                            Find room →
+                        </a>
+                    </article>
+
+                    <article class="lesson">
+                        <div class="time"><b>11:00</b>12:00</div>
+                        <div>
+                            <h3>Programming</h3>
+                            <p>Sample module · C205</p>
+                        </div>
+                        <a class="roomlink" href="/rooms.html?q=C205" aria-label="Find room C205">
+                            Find room →
+                        </a>
+                    </article>
+
+                    <article class="lesson">
+                        <div class="time"><b>14:00</b>15:00</div>
+                        <div>
+                            <h3>Algorithms</h3>
+                            <p>Sample module · A104</p>
+                        </div>
+                        <a class="roomlink" href="/rooms.html?q=A104" aria-label="Find room A104">
+                            Find room →
+                        </a>
+                    </article>
+
+                </div>
+
+                <p id="empty-day" hidden role="status">
+                    No sample classes for this day.
+                </p>
+
+            </section>
+
+            <aside>
+
+                <section class="panel finder">
+                    <h2>Find a room</h2>
+                    <p>Search by room number or building.</p>
+
+                    <form class="search" action="/rooms.html" method="get">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="6.5"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+
+                        <input name="q"
+                               aria-label="Room number or building"
+                               placeholder="e.g. B101"
+                               required maxlength="80">
+
+                        <button type="submit" aria-label="Search rooms">
+                            ↵
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="quick">
+                    <h2>Campus &amp; student life</h2>
+
+                    <a href="/map.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>
+                        </svg>
+                        Campus map
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="/events.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="3"/>
+                            <path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 1 1 0 6m5 9v-2a6 6 0 0 0-3-5"/>
+                        </svg>
+                        Societies
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="/support.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/>
+                        </svg>
+                        Support
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </section>
+
+                <div class="notice">
+                    <strong>Campus information</strong>
+                    Access, facilities and support in one place.
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer class="foot">
+            Leeds Student Hub / Student project
+        </footer>
+
+    </main>
+
+</body>
+</html>

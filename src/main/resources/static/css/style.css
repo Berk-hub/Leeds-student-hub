@@ -1,0 +1,421 @@
+:root {
+    --paper: #f3f3f5;
+    --panel: #ffffff;
+    --ink: #282731;
+    --muted: #64636f;
+    --accent: #524b78;
+    --line: #dedee5;
+    --selection: #eceaf2;
+    --input: #f7f6f9;
+    --radius: 15px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 var(--font);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    padding: 10px;
+    background: var(--panel);
+}
+
+.skip:focus {
+    top: 8px;
+    z-index: 2;
+}
+
+/* Navigation */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 5.4%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -.8px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.brand span:last-child {
+    font-weight: 400;
+    letter-spacing: -.4px;
+    margin-left: -5px;
+}
+
+.mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: white;
+    font-size: 17px;
+}
+
+.nav {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
+
+.nav a {
+    color: var(--muted);
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 6px 0;
+}
+
+.nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.identity, .eyebrow, .sample, .foot {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Main layout */
+
+.wrap {
+    max-width: 1170px;
+    margin: auto;
+    padding: 42px 42px 50px;
+}
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+}
+
+h1 {
+    font-size: 45px;
+    line-height: 1.06;
+    letter-spacing: -1.9px;
+    margin: 0;
+    font-weight: 650;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -.35px;
+    margin: 0;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 25px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+/* Timetable */
+
+.schedule {
+    padding: 22px 24px 5px;
+}
+
+.heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+}
+
+.link, .roomlink {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 17px;
+}
+
+.week button {
+    border: 0;
+    background: transparent;
+    padding: 7px 0;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 9px;
+    min-height: 44px;
+}
+
+.week button b {
+    display: block;
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.week button[aria-pressed="true"] {
+    background: var(--selection);
+    color: var(--accent);
+}
+
+.week button[aria-pressed="true"] b {
+    color: var(--accent);
+}
+
+.lesson {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+}
+
+.lesson:last-child {
+    border: 0;
+}
+
+.time {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time b {
+    display: block;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.lesson h3 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.lesson p, .finder p, .notice {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Room search */
+
+.finder p {
+    margin: 7px 0 15px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--input);
+    padding: 5px 12px;
+}
+
+.search:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.search input {
+    background: transparent;
+    border: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 35px;
+}
+
+.search button {
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Quick links */
+
+.quick {
+    padding: 0 7px;
+    margin-top: 24px;
+}
+
+.quick h2 {
+    margin-bottom: 7px;
+}
+
+.quick a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.quick a:first-of-type {
+    border-top: 1px solid var(--line);
+}
+
+.quick a span {
+    margin-left: auto;
+    color: var(--accent);
+}
+
+svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.notice {
+    margin: 24px 7px 0;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+}
+
+.notice strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 3px;
+}
+
+.foot {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+    .top { padding: 20px 28px; }
+    .nav { gap: 15px; }
+    .identity { display: none; }
+    .wrap { padding: 38px 28px; }
+}
+
+@media (max-width: 700px) {
+    .top {
+        flex-wrap: wrap;
+        padding: 15px 18px;
+        gap: 12px;
+    }
+
+    .nav {
+        width: 100%;
+        overflow-x: auto;
+        padding: 4px;
+        gap: 19px;
+    }
+
+    .wrap { padding: 29px 18px; }
+
+    .intro {
+        align-items: start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    h1 { font-size: 37px; }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 27px;
+    }
+
+    .schedule {
+        padding: 16px 13px 2px;
+    }
+
+    .lesson {
+        grid-template-columns: 66px minmax(0, 1fr);
+        gap: 8px;
+        padding: 16px 0;
+    }
+
+    .roomlink {
+        grid-column: 2;
+        justify-self: start;
+        padding: 4px 0;
+    }
+
+    .lesson h3 { font-size: 14px; }
+    .finder { padding: 18px; }
+}
