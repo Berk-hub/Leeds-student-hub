@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Societies | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script src="/js/demo-data.js" defer></script>
+    <script src="/js/pages.js" defer></script>
 </head>
-<body>
+<body data-page="events">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
         <a class="brand" href="/">
@@ -27,13 +30,13 @@
 
     <main class="wrap" id="main">
         <div class="intro">
-            <h1>Societies</h1>
+            <div><p class="eyebrow">Illustrative events · not real bookings</p><h1>Society events</h1></div>
         </div>
 
-        <section class="panel">
-            <h2>In development</h2>
-            <p>This feature is currently under development.</p>
-            <a href="/">Back to overview</a>
+        <section class="panel feature-panel">
+            <label class="filter-row"><input id="small-events" type="checkbox"> Show small groups (15 people or fewer)</label>
+            <p class="muted">Events without a listed group size do not appear when this filter is on.</p>
+            <div id="event-list" class="card-list" aria-live="polite"></div>
         </section>
 
         <footer class="foot">

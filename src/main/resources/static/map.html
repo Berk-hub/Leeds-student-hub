@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus map | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script src="/js/demo-data.js" defer></script>
+    <script src="/js/pages.js" defer></script>
 </head>
-<body>
+<body data-page="map">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
         <a class="brand" href="/">
@@ -27,13 +30,20 @@
 
     <main class="wrap" id="main">
         <div class="intro">
-            <h1>Campus map</h1>
+            <div><p class="eyebrow">Illustrative building guide · not for navigation</p><h1>Campus facilities</h1></div>
         </div>
 
-        <section class="panel">
-            <h2>In development</h2>
-            <p>This feature is currently under development.</p>
-            <a href="/">Back to overview</a>
+        <section class="panel feature-panel">
+            <p>Explore sample building information. Locations and accessibility details are not verified campus directions.</p>
+            <label for="building-select">Building</label>
+            <select id="building-select"><option value="">All buildings</option></select>
+            <div class="filter-row">
+                <label><input id="access-filter" type="checkbox" checked> Step-free entrances and lifts</label>
+                <label><input id="bike-filter" type="checkbox"> Bike parking</label>
+            </div>
+            <h2>Sample campus layout</h2>
+            <div id="campus-diagram" class="campus-diagram" aria-label="Illustrative building layout"></div>
+            <div id="map-list" class="card-list" aria-live="polite"></div>
         </section>
 
         <footer class="foot">
