@@ -31,14 +31,13 @@
         </div>
 
         <section class="panel">
-            <h2>In development</h2>
-            <p>This feature is currently under development.</p>
-            <a href="/">Back to overview</a>
+            <h2>Example student support</h2><p>Demo only: this does not contact the university. Do not enter sensitive information.</p><label for="service">Support service</label> <select id="service"><option value="study">Study support</option><option value="wellbeing">Wellbeing support</option></select><div id="service-details"></div><h2>Save a demo request</h2><form id="support-form" novalidate><p><label for="request-name">Name</label><br><input id="request-name" required maxlength="100"></p><p><label for="request-message">Request</label><br><textarea id="request-message" required maxlength="1000" rows="4"></textarea></p><button type="submit">Save request</button></form><p id="support-status" role="status"></p>
         </section>
 
         <footer class="foot">
             Leeds Student Hub / Student project
         </footer>
     </main>
+    <script src="/js/support.js" defer></script>
 </body>
 </html>

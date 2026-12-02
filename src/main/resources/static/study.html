@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study spaces | Leeds Student Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/study.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">L</span> Leeds <span>Student Hub</span></a>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="/">Overview</a><a href="/timetable.html">Timetable</a><a href="/rooms.html">Room finder</a><a href="/map.html">Campus map</a><a href="/events.html">Societies</a><a href="/support.html">Support</a>
+        </nav>
+        <span class="identity">Student view</span>
+    </header>
+    <main class="wrap" id="main">
+        <div class="intro"><h1>Study spaces</h1></div>
+        <p>Example spaces and opening hours for demonstration only. These are not real campus details.</p>
+        <section class="panel" aria-labelledby="filter-title">
+            <h2 id="filter-title">Find a place to study</h2>
+            <p>Choose what you need:</p>
+            <label><input type="checkbox" id="quiet-filter"> Quiet area</label>
+            <label><input type="checkbox" id="power-filter"> Power sockets</label>
+            <label><input type="checkbox" id="favourites-filter"> Favourites only</label>
+            <p id="storage-status" role="status"></p>
+            <p id="study-status" role="status"></p>
+            <div id="study-results"></div>
+        </section>
+        <footer class="foot">Leeds Student Hub / Student project</footer>
+    </main>
+</body>
+</html>
