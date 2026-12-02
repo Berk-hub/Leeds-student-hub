@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Support | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <script src="/js/demo-data.js" defer></script>
+    <script src="/js/pages.js" defer></script>
 </head>
-<body>
+<body data-page="support">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
         <a class="brand" href="/">
@@ -27,17 +30,29 @@
 
     <main class="wrap" id="main">
         <div class="intro">
-            <h1>Support</h1>
+            <div><p class="eyebrow">Project demonstration · not university support</p><h1>Student support</h1></div>
         </div>
 
-        <section class="panel">
-            <h2>Example student support</h2><p>Demo only: this does not contact the university. Do not enter sensitive information.</p><label for="service">Support service</label> <select id="service"><option value="study">Study support</option><option value="wellbeing">Wellbeing support</option></select><div id="service-details"></div><h2>Save a demo request</h2><form id="support-form" novalidate><p><label for="request-name">Name</label><br><input id="request-name" required maxlength="100"></p><p><label for="request-message">Request</label><br><textarea id="request-message" required maxlength="1000" rows="4"></textarea></p><button type="submit">Save request</button></form><p id="support-status" role="status"></p>
+        <section class="panel feature-panel">
+            <h2>Information</h2>
+            <p>For real help, contact the <a href="https://students.leeds.ac.uk/askingforhelp">Student Information Service</a>. Email <a href="mailto:studentinfo@leeds.ac.uk">studentinfo@leeds.ac.uk</a>. Phone and information points are open Monday to Friday, 9am–5pm. This prototype does not contact staff.</p>
+            <details><summary>What can I ask about?</summary><p>Example topics include studying, wellbeing and finding a room.</p></details>
+            <details><summary>When can I contact the Student Information Service?</summary><p>Phone lines and campus information points are open Monday to Friday, 9am–5pm. Check the linked official page for changes.</p></details>
+            <h2>Try the written request form</h2>
+            <p class="muted">Demo only. Your message stays in this browser on this device. Do not enter personal or sensitive information.</p>
+            <form id="support-form" class="support-form" novalidate>
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required><option value="">Choose a topic</option><option>Studies</option><option>Campus</option><option>Other</option></select>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" minlength="5" maxlength="1000" required></textarea>
+                <button type="submit">Save sample request</button>
+            </form>
+            <p id="support-status" role="status" aria-live="polite"></p>
         </section>
 
         <footer class="foot">
             Leeds Student Hub / Student project
         </footer>
     </main>
-    <script src="/js/support.js" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Overview | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/demo-data.js" defer></script>
     <script src="/js/overview.js" defer></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
 
         <div class="intro">
             <div>
-                <p class="eyebrow">Monday, 30 November</p>
+                <p class="eyebrow">Illustrative week</p>
                 <h1>Your day at Leeds.</h1>
             </div>
 
@@ -48,18 +49,18 @@
                      aria-labelledby="schedule-title">
 
                 <div class="heading">
-                    <h2 id="schedule-title">Today's timetable</h2>
+                    <h2 id="schedule-title">Monday's sample timetable</h2>
                     <a class="link" href="/timetable.html">
                         Full timetable ↗
                     </a>
                 </div>
 
                 <div class="week" role="group" aria-label="Sample week">
-                    <button type="button" data-day="0" aria-pressed="true" aria-label="Mon, 30 November">Mon<b>30</b></button>
-                    <button type="button" data-day="1" aria-pressed="false" aria-label="Tue, 1 December">Tue<b>1</b></button>
-                    <button type="button" data-day="2" aria-pressed="false" aria-label="Wed, 2 December">Wed<b>2</b></button>
-                    <button type="button" data-day="3" aria-pressed="false" aria-label="Thu, 3 December">Thu<b>3</b></button>
-                    <button type="button" data-day="4" aria-pressed="false" aria-label="Fri, 4 December">Fri<b>4</b></button>
+                    <button type="button" data-day="0" aria-pressed="true" aria-label="Monday">Mon</button>
+                    <button type="button" data-day="1" aria-pressed="false" aria-label="Tuesday">Tue</button>
+                    <button type="button" data-day="2" aria-pressed="false" aria-label="Wednesday">Wed</button>
+                    <button type="button" data-day="3" aria-pressed="false" aria-label="Thursday">Thu</button>
+                    <button type="button" data-day="4" aria-pressed="false" aria-label="Friday">Fri</button>
                 </div>
 
                 <div id="lessons">
@@ -100,7 +101,7 @@
                 </div>
 
                 <p id="empty-day" hidden role="status">
-                    No sample classes for this day.
+                    No lectures scheduled.
                 </p>
 
             </section>

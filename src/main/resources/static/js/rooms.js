@@ -4,6 +4,22 @@ const button = document.querySelector('#search-button');
 const status = document.querySelector('#search-status');
 const results = document.querySelector('#room-results');
 
+// Schematic sample plans, grouped by building and floor.
+// A203 intentionally has no plan to demonstrate the missing-plan case.
+const floorPlans = {
+    'Example Building A': {
+        0: ['A001'],
+        1: ['A104']
+    },
+    'Example Building B': {
+        1: ['B101', 'B102'],
+        2: ['B201']
+    },
+    'Example Building C': {
+        2: ['C205', 'C206']
+    }
+};
+
 function createElement(tag, text, className) {
     const element = document.createElement(tag);
 
@@ -39,7 +55,9 @@ function createFloorPlan(room) {
 
     const plan = createElement('div', '', 'floor-plan');
 
-    ['B101', 'B102'].forEach(number => {
+    const planRooms = floorPlans[room.building][room.floor];
+
+    planRooms.forEach(number => {
         const selected = number === room.number;
 
         const cell = createElement(
@@ -79,10 +97,8 @@ function createRoomResult(room) {
         createElement('p', floorName(room.floor))
     );
 
-    const hasPlan =
-        room.building === 'Example Building B' &&
-        room.floor === 1 &&
-        ['B101', 'B102'].includes(room.number);
+    const hasPlan = floorPlans[room.building]?.[room.floor]
+        ?.includes(room.number) === true;
 
     if (hasPlan) {
         card.append(createFloorPlan(room));
@@ -154,7 +170,7 @@ async function searchRooms(query) {
 
         if (rooms.length === 0) {
             status.textContent =
-                'No rooms found. Try another room or building.';
+                'Room not found. Try another room or building.';
             return;
         }
 
