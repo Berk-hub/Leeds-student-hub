@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Study spaces | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/study.css">
     <script src="/js/study.js" defer></script>
 </head>
 <body>
@@ -16,18 +17,25 @@
         </nav>
         <span class="identity">Student view</span>
     </header>
-    <main class="wrap" id="main">
-        <div class="intro"><h1>Study spaces</h1></div>
-        <p>Example spaces and opening hours for demonstration only. These are not real campus details.</p>
+    <main class="wrap study-page" id="main">
+        <div class="study-hero">
+            <p class="study-eyebrow">YOUR CAMPUS / STUDY SPACES</p>
+            <h1>Find your place to focus.</h1>
+            <p>A quieter corner, a desk with power, or a familiar favourite — find a space that works for you.</p>
+        </div>
+        <p class="study-notice"><strong>Example information:</strong> Spaces and opening hours are fictional and for demonstration only.</p>
         <section class="panel" aria-labelledby="filter-title">
-            <h2 id="filter-title">Find a place to study</h2>
-            <p>Choose what you need:</p>
+            <h2 id="filter-title">Find a study space</h2>
+            <p>Choose what you need. You can combine filters.</p>
+            <div class="study-filters">
             <label><input type="checkbox" id="quiet-filter"> Quiet area</label>
             <label><input type="checkbox" id="power-filter"> Power sockets</label>
             <label><input type="checkbox" id="favourites-filter"> Favourites only</label>
+            </div>
             <p id="storage-status" role="status"></p>
             <p id="study-status" role="status"></p>
-            <div id="study-results"></div>
+            <div id="study-results" class="study-results"></div>
+            <noscript>Please enable JavaScript to view study spaces.</noscript>
         </section>
         <footer class="foot">Leeds Student Hub / Student project</footer>
     </main>
