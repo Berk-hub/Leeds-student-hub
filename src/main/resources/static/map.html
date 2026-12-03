@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus map | Leeds Student Hub</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/pages.css">
-    <script src="/js/demo-data.js" defer></script>
-    <script src="/js/pages.js" defer></script>
+    <link rel="stylesheet" href="/css/map.css">
 </head>
-<body data-page="map">
+<body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
         <a class="brand" href="/">
@@ -29,26 +27,41 @@
     </header>
 
     <main class="wrap" id="main">
-        <div class="intro">
-            <div><p class="eyebrow">Illustrative building guide · not for navigation</p><h1>Campus facilities</h1></div>
+        <div class="map-hero">
+            <p class="map-eyebrow">YOUR CAMPUS / EXPLORE</p>
+            <h1>Campus map</h1>
+            <p>Explore example buildings and find the facilities you need.</p>
         </div>
-
-        <section class="panel feature-panel">
-            <p>Explore sample building information. Locations and accessibility details are not verified campus directions.</p>
-            <label for="building-select">Building</label>
-            <select id="building-select"><option value="">All buildings</option></select>
-            <div class="filter-row">
-                <label><input id="access-filter" type="checkbox" checked> Step-free entrances and lifts</label>
-                <label><input id="bike-filter" type="checkbox"> Bike parking</label>
+        <p class="map-notice"><strong>Example information:</strong> This is an illustrative layout. Do not use it for navigation or accessibility planning.</p>
+        <section class="panel map-panel" aria-labelledby="map-title">
+            <h2 id="map-title">Explore the example campus</h2>
+            <p>Choose what you need to find matching buildings, then select one for details.</p>
+            <div class="map-controls">
+                <label><input type="checkbox" id="access"> Step-free entrances and lifts</label>
+                <label><input type="checkbox" id="bike"> Bike parking</label>
             </div>
-            <h2>Sample campus layout</h2>
-            <div id="campus-diagram" class="campus-diagram" aria-label="Illustrative building layout"></div>
-            <div id="map-list" class="card-list" aria-live="polite"></div>
+            <p id="match-count" role="status"></p>
+            <div id="matching-buildings" class="matching-buildings" aria-label="Matching buildings"></div>
+            <div class="map-layout">
+                <div class="campus-diagram" aria-label="Illustrative campus diagram">
+                    <span class="map-caption">EXAMPLE CAMPUS</span>
+                    <button type="button" class="map-building" data-building="a" aria-pressed="false">Building A</button>
+                    <button type="button" class="map-building" data-building="b" aria-pressed="false">Building B</button>
+                    <button type="button" class="map-building" data-building="c" aria-pressed="false">Building C</button>
+                    <button type="button" class="map-building" data-building="d" aria-pressed="false">Library D</button>
+                    <button type="button" class="map-building" data-building="e" aria-pressed="false">Learning Hub E</button>
+                    <button type="button" class="map-building" data-building="f" aria-pressed="false">Student Centre F</button>
+                    <span class="map-path">Select a building to see example details</span>
+                </div>
+                <div class="map-details"><p class="map-detail-label">SELECTED BUILDING</p><h3 id="building-name">Choose a building</h3><p id="building-description"></p><div id="map-results" role="status"></div></div>
+            </div>
+            <noscript>Please enable JavaScript to explore the example campus.</noscript>
         </section>
 
         <footer class="foot">
             Leeds Student Hub / Student project
         </footer>
     </main>
+    <script src="/js/map.js" defer></script>
 </body>
 </html>

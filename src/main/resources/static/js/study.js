@@ -1,7 +1,11 @@
 const spaces = [
     { id: 'a', name: 'Example Study Room A', hours: 'Monday–Friday, 09:00–17:00', quiet: true, power: true },
     { id: 'b', name: 'Example Study Room B', hours: 'Monday–Friday, 10:00–18:00', quiet: true, power: false },
-    { id: 'c', name: 'Example Study Room C', hours: 'Monday–Friday, 08:00–16:00', quiet: false, power: true }
+    { id: 'c', name: 'Example Study Room C', hours: 'Monday–Friday, 08:00–16:00', quiet: false, power: true },
+    { id: 'd', name: 'Example Library D', hours: 'Monday–Saturday, 08:00–20:00', quiet: true, power: true },
+    { id: 'e', name: 'Example Learning Hub E', hours: 'Monday–Friday, 09:00–18:00', quiet: false, power: true },
+    { id: 'f', name: 'Example Reading Room F', hours: 'Monday–Friday, 10:00–17:00', quiet: true, power: false },
+    { id: 'g', name: 'Example Study Centre G', hours: 'Monday–Sunday, 10:00–19:00', quiet: true, power: true }
 ];
 const quiet = document.querySelector('#quiet-filter');
 const power = document.querySelector('#power-filter');
@@ -22,16 +26,19 @@ function render() {
         (!favouritesOnly.checked || favourites.includes(space.id))
     );
     results.replaceChildren();
-    status.textContent = matching.length ? `${matching.length} example spaces found.` : 'No study spaces found.';
+    status.textContent = matching.length ? matching.length === 1 ? '1 example space found.' : `${matching.length} example spaces found.` : 'No study spaces found.';
     matching.forEach(space => {
         const article = document.createElement('article');
+        article.className = 'study-card';
         const title = document.createElement('h3');
         const details = document.createElement('p');
         const button = document.createElement('button');
         title.textContent = space.name;
-        details.textContent = `${space.hours} · Quiet area: ${space.quiet ? 'Yes' : 'No'} · Power sockets: ${space.power ? 'Yes' : 'No'}`;
+        details.textContent = `Opening hours: ${space.hours} · Quiet area: ${space.quiet ? 'Yes' : 'No'} · Power sockets: ${space.power ? 'Yes' : 'No'}`;
         const saved = favourites.includes(space.id);
         button.type = 'button';
+        button.className = 'study-favourite';
+        button.setAttribute('aria-pressed', String(saved));
         button.textContent = saved ? 'Remove favourite' : 'Add to favourites';
         button.setAttribute('aria-label', `${button.textContent}: ${space.name}`);
         button.addEventListener('click', () => {
