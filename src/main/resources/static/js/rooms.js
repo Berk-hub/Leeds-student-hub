@@ -9,7 +9,8 @@ const results = document.querySelector('#room-results');
 const floorPlans = {
     'Example Building A': {
         0: ['A001'],
-        1: ['A104']
+        1: ['A104'],
+        2: ['A203']
     },
     'Example Building B': {
         1: ['B101', 'B102'],
@@ -56,7 +57,7 @@ function createFloorPlan(room) {
     const plan = createElement('div', '', 'floor-plan');
 
     const planRooms = floorPlans[room.building][room.floor];
-
+    plan.append(createElement('div', 'stairs', 'plan-room'));
     planRooms.forEach(number => {
         const selected = number === room.number;
 
@@ -69,9 +70,9 @@ function createFloorPlan(room) {
         plan.append(cell);
     });
 
-    plan.append(
-        createElement('div', 'Corridor', 'plan-corridor')
-    );
+        plan.append(createElement('div', 'Lift', 'plan-room'));
+        plan.append(createElement('div', 'Lobby → Corridor', 'plan-corridor'));
+    
 
     details.append(plan);
 

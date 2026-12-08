@@ -126,6 +126,9 @@
 }
 
 .plan-corridor {
+    grid-row: 2;
+    background: #e9e7f1;
+    border-block: 2px dashed #756e89;
     grid-column: 1 / -1;
     text-align: center;
     color: var(--muted);

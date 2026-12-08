@@ -8,8 +8,8 @@ const list = document.querySelector('#matching-buildings');
 const count = document.querySelector('#match-count');
 let selected = null;
 const examples = {
-    a: { name: 'Example Building A', description: 'An example teaching building.', access: 'Step-free entrance: north side. Lift: main lobby.', bike: 'Bike parking: example racks near the north entrance.' },
-    b: { name: 'Example Building B', description: 'An example classroom building.', access: 'Step-free entrance: south side. Lift: reception.', bike: '' },
+    a: { name: 'Example Building A', description: 'An example teaching building.', access: 'Step-free entrance: east side. Lift: near main reception.', bike: 'Bike parking: by the east entrance.' },
+    b: { name: 'Example Building B', description: 'An example classroom building.', access: 'Step-free main entrance. Lift: beside the foyer.', bike: 'Bike parking: beside the north entrance.' },
     c: { name: 'Example Building C', description: 'An example lecture building.', access: '', bike: '' },
     d: { name: 'Example Library D', description: 'An example library and study area.', access: 'Step-free entrance: east side. Lift: entrance hall.', bike: 'Bike parking: example stands outside the east entrance.' },
     e: { name: 'Example Learning Hub E', description: 'An example shared study and teaching space.', access: 'Step-free entrance: courtyard side. Lift: central lobby.', bike: 'Bike parking: example covered racks near the courtyard.' },

@@ -20,13 +20,13 @@ test('filters show only buildings matching all selected facilities', () => {
     const { e, markers } = setup();
     assert.equal(e['matching-buildings'].children.length, 6);
     e.access.checked = true; e.bike.checked = true; e.access.listeners.change();
-    assert.equal(e['match-count'].textContent, '3 matching buildings');
-    assert.deepEqual(markers.map(x => x.hidden), [false, true, true, false, false, true]);
+    assert.equal(e['match-count'].textContent, '4 matching buildings');
+    assert.deepEqual(markers.map(x => x.hidden), [false, false, true, false, false, true]);
 });
 test('selecting a result shows the building details', () => {
     const { e, markers } = setup();
     e.access.checked = true; e.bike.checked = true; e.access.listeners.change();
-    e['matching-buildings'].children[1].listeners.click();
+    e['matching-buildings'].children[2].listeners.click();
     assert.equal(e['building-name'].textContent, 'Example Library D');
     assert.match(e['map-results'].children[0].textContent, /east side/);
     assert.equal(markers[3].attributes['aria-pressed'], 'true');

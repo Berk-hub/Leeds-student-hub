@@ -5,6 +5,7 @@ const heading = document.querySelector('#schedule-title');
 
 function showDay(day) {
     const number = Number(day.dataset.day);
+    document.querySelector('#full-timetable').href = `/timetable.html?day=${number}`;
     days.forEach(item => item.setAttribute('aria-pressed', String(item === day)));
     heading.textContent = `${day.getAttribute('aria-label')}'s sample timetable`;
     lessons.replaceChildren();

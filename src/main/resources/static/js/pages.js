@@ -14,6 +14,10 @@ function empty(container, message) {
 
 function renderTimetable() {
     const day = document.querySelector('#day-select');
+    const selectedDay = new URLSearchParams(window.location.search).get('day');
+    if (['0', '1', '2', '3', '4'].includes(selectedDay)) {
+        day.value = selectedDay;
+    }
     const list = document.querySelector('#timetable-list');
     const updates = document.querySelector('#timetable-updates');
 
@@ -109,6 +113,15 @@ function renderSupport() {
     const status = document.querySelector('#support-status');
     form.addEventListener('submit', event => {
         event.preventDefault();
+        const message = form.elements.message;
+        message.value = message.value.trim();
+
+        if (message.value.length < 5) {
+            status.textContent = 'Please enter a message of at least 5 characters.';
+            message.focus();
+            return;
+        }
+
         if (!form.reportValidity()) {
             status.textContent = 'Please complete the required fields.';
             return;
