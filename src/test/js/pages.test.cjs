@@ -21,15 +21,17 @@ class Element {
     replaceChildren(...items) { this.children = items; this.text = ''; }
     addEventListener(type, callback) { this.listeners[type] = callback; }
     dispatch(type) { this.listeners[type]({ preventDefault() {} }); }
+    focus() { this.focused = true; }
     reset() { this.elements.topic.value = ''; this.elements.message.value = ''; }
     reportValidity() { return Boolean(this.elements.topic.value && this.elements.message.value.trim().length >= 5); }
 }
 
-function loadPage(page, selectors) {
+function loadPage(page, selectors, search = '') {
     const elements = Object.fromEntries(selectors.map(selector => [selector, new Element()]));
     const saved = new Map();
     const context = {
-        window: {},
+        window: { location: { search } },
+        URLSearchParams,
         document: {
             body: { dataset: { page } },
             querySelector: selector => elements[selector],
@@ -90,6 +92,10 @@ test('support request requires both fields and saves locally only on success', (
     const form = elements['#support-form'];
     form.elements = { topic: new Element(), message: new Element() };
     form.dispatch('submit');
+    assert.match(elements['#support-status'].textContent, /at least 5 characters/);
+    assert.equal(form.elements.message.focused, true);
+    form.elements.message.value = 'Valid message';
+    form.dispatch('submit');
     assert.match(elements['#support-status'].textContent, /required fields/);
     assert.equal(saved.size, 0);
     form.elements.topic.value = 'Campus';
@@ -97,4 +103,10 @@ test('support request requires both fields and saves locally only on success', (
     form.dispatch('submit');
     assert.match(elements['#support-status'].textContent, /saved on this device/);
     assert.equal(JSON.parse(saved.get('hub-demo-requests'))[0].topic, 'Campus');
+});
+
+test('timetable opens the day supplied in the URL', () => {
+    const { elements } = loadPage('timetable', ['#day-select', '#timetable-list', '#timetable-updates'], '?day=4');
+    assert.equal(elements['#day-select'].value, '4');
+    assert.match(elements['#timetable-list'].textContent, /No lectures scheduled/);
 });
