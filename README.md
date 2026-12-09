@@ -24,7 +24,7 @@ The Kotlin tests cover the room finder service and API. The JavaScript tests cov
 ## Features and data
 
 - **Study spaces:** example opening hours and filters for quiet areas and power sockets; favourites are stored in the same browser.
-- **Room finder:** searches sample CSV room records by number or building. All sample rooms except A203 have a schematic floor plan with the selected room marked. A203 shows the building and floor with an unavailable-plan message.
+- **Room finder:** searches sample CSV room records by number or building. All sample rooms have a schematic floor plan with the selected room marked.
 - **Timetable:** sample Monday–Friday lessons, room links, written changes and an empty-day message.
 - **Campus facilities:** an illustrative building layout with filters for step-free entrances, lifts and bike parking; unknown facilities are clearly marked.
 - **Society events:** sample dated events with a small-group filter for 15 people or fewer. Events with unknown size are excluded from that filter.
